@@ -1,18 +1,14 @@
 import {
   Anchor,
-  Button,
   Container,
   Group,
-  Modal,
   Popover,
   SimpleGrid,
   Stack,
   Text,
-  TextInput,
   Title,
   UnstyledButton,
 } from "@mantine/core";
-import { useMemo, useState } from "react";
 import { IconArrowUpRight } from "@tabler/icons-react";
 import { FaGithub, FaLinkedin, FaMedium } from "react-icons/fa";
 import { FiFileText } from "react-icons/fi";
@@ -21,12 +17,12 @@ import menace_logo from "../assets/menace_logo.png";
 import cot from "../assets/cot.png";
 import medium from "../assets/medium.png";
 import percept_logo from "../assets/percept_logo.png";
+import stochastic_parrot from "../assets/stochastic_parrot.png";
 import aws from "../assets/aws.png";
 import aws_dev from "../assets/aws_dev.png";
 import azure_az900 from "../assets/azure_az900.svg";
 import aws_community_builder from "../assets/aws_community_builder.png";
 import applivity from "../assets/applivity.png";
-import { ViewCounter } from "./ViewCounter";
 
 type WorkItem = {
   title: string;
@@ -54,6 +50,11 @@ const works: WorkItem[] = [
     title: "Percept Labs (Perceptron mechanics)",
     href: "https://0xahmedk.github.io/percept",
     logo: percept_logo,
+  },
+  {
+    title: "Inside the thinking of Stochastic Parrots",
+    href: "https://0xahmedk.github.io/qkviz",
+    logo: stochastic_parrot,
   },
   {
     title:
@@ -127,34 +128,6 @@ function WorkRow({ title, href, logo }: WorkItem) {
 }
 
 export default function Layout() {
-  const [analyticsOpened, setAnalyticsOpened] = useState(false);
-  const [passcodeOpened, setPasscodeOpened] = useState(false);
-  const [passcodeInput, setPasscodeInput] = useState("");
-  const [passcodeError, setPasscodeError] = useState("");
-
-  const mapImageBase =
-    "https://mapmyvisitors.com/map.png?cl=ffffff&t=n&d=oeuvPQc_kDLZmTAS0rXmGAF3D7wed012tx9QkJMKVRk&co=2d78ad&ct=ffffff";
-  const mapImageUrl1x = `${mapImageBase}&w=1200`;
-  const mapImageUrl2x = `${mapImageBase}&w=2400`;
-
-  const expectedPasscode = useMemo(() => {
-    const codes = [97, 117, 114, 111, 114, 97];
-    return String.fromCharCode(...codes);
-  }, []);
-
-  const handlePasscodeSubmit = () => {
-    const normalized = passcodeInput.trim().toLowerCase();
-    if (normalized === expectedPasscode) {
-      setPasscodeError("");
-      setPasscodeOpened(false);
-      setAnalyticsOpened(true);
-      setPasscodeInput("");
-      return;
-    }
-
-    setPasscodeError("Nope. Try the secret word.");
-  };
-
   return (
     <Container
       size={800}
@@ -426,88 +399,6 @@ export default function Layout() {
             </div>
           </div>
         </div>
-
-        <Stack w="100%" gap={4} mt={18} className="terminal-footer">
-          {/* <Text fz="sm" className="terminal-status-line">
-            guest@me:~$ status --current-focus
-          </Text>
-          <Text fz="sm" className="terminal-focus-line">
-            Researching LSTM+GRU & RL based models for cache-based side-channel
-            attack detection.
-          </Text> */}
-          <div className="terminal-views-line">
-            <ViewCounter />
-          </div>
-          <Button
-            variant="transparent"
-            size="xs"
-            style={{
-              fontSize: 8,
-            }}
-            onClick={() => setPasscodeOpened(true)}
-          >
-            View detailed analytics
-          </Button>
-        </Stack>
-
-        <Modal
-          opened={passcodeOpened}
-          onClose={() => setPasscodeOpened(false)}
-          title="Access vault"
-          centered
-        >
-          <Text fz="sm" c="dimmed" mb="sm">
-            Speak the secret word to unlock the analytics map. Because it is
-            just for Ahmed, 😉
-          </Text>
-          <TextInput
-            label="Passcode"
-            placeholder="Enter secret word"
-            value={passcodeInput}
-            error={passcodeError}
-            onChange={(event) => {
-              setPasscodeInput(event.currentTarget.value);
-              if (passcodeError) {
-                setPasscodeError("");
-              }
-            }}
-            onKeyDown={(event) => {
-              if (event.key === "Enter") {
-                handlePasscodeSubmit();
-              }
-            }}
-            autoFocus
-          />
-          <Group justify="flex-end" mt="md">
-            <Button variant="light" onClick={() => setPasscodeOpened(false)}>
-              Cancel
-            </Button>
-            <Button onClick={handlePasscodeSubmit}>Unlock</Button>
-          </Group>
-        </Modal>
-
-        <Modal
-          opened={analyticsOpened}
-          onClose={() => setAnalyticsOpened(false)}
-          title="Visitor analytics"
-          centered
-          fullScreen
-        >
-          <Anchor
-            href="https://mapmyvisitors.com/web/1c48e"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Visit tracker"
-          >
-            <img
-              src={mapImageUrl1x}
-              srcSet={`${mapImageUrl1x} 1x, ${mapImageUrl2x} 2x`}
-              alt="Visitor map"
-              style={{ width: "100%", borderRadius: 12 }}
-              loading="lazy"
-            />
-          </Anchor>
-        </Modal>
       </Stack>
     </Container>
   );
