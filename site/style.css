@@ -120,10 +120,12 @@ ul.org > li > .logo { width: 1.35rem; height: 1.35rem; margin-top: 0.3em; }
 ul.rows.org > li { grid-template-columns: 1.35rem 1fr auto; }
 .blank { display: block; width: 1.15rem; }
 /* MS thesis: the highlight of the education entry */
-.thesis { grid-column: 2 / -1; margin: 0.6rem 0 0.2rem; padding: 0.7rem 0.9rem 0.8rem; border-left: 3px solid var(--accent); background: var(--card); border-radius: 0 6px 6px 0; }
-.thesis .label { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-.thesis p { margin: 0.25rem 0 0; font-size: 0.95rem; line-height: 1.6; color: var(--fg); }
-.thesis .thesis-title { font-family: var(--display); font-size: 1.1rem; font-weight: 600; margin-top: 0.1rem; }
+.thesis { grid-column: 2 / -1; margin: 0.9rem 0 0.4rem; }
+.thesis p { margin: 0.35rem 0 0; font-size: 0.97rem; line-height: 1.65; color: var(--fg); }
+.thesis .thesis-title { margin: 0; display: flex; flex-direction: column; gap: 0.15rem; }
+.thesis .label { font-size: 0.85rem; color: var(--muted); font-style: italic; }
+.thesis q { font-family: var(--body); font-size: 1.3rem; font-weight: 600; font-style: italic; line-height: 1.3; quotes: "\201C" "\201D"; text-indent: -0.42em; }
+.thesis q::before, .thesis q::after { color: var(--accent); font-style: normal; font-weight: 600; }
 
 /* Expandable: a quiet pill that says what's inside */
 details.more { grid-column: 2 / -1; margin: 0.6rem 0 0.2rem; font-size: 0.95rem; line-height: 1.6; }
