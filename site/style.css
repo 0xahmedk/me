@@ -119,6 +119,8 @@ ul.rows > li:first-child { border-top: 0; }
 .logo { width: 1.15rem; height: 1.15rem; object-fit: contain; border-radius: 3px; margin-top: 0.22em; }
 svg.logo { fill: currentColor; }
 .blank { display: block; width: 1.15rem; }
+/* Fallback icon for an entry with no logo: its initial in a small rounded square */
+.mono { display: grid; place-items: center; width: 1.15rem; height: 1.15rem; margin-top: 0.22em; border-radius: 3px; background: var(--card); border: 1px solid var(--rule); color: var(--accent); font-family: var(--display); font-size: 0.7rem; font-weight: 600; line-height: 1; }
 .more { margin: 0.5rem 0 0 2rem; font-size: 0.9rem; }
 
 footer { margin-top: 4rem; color: var(--muted); font-size: 0.8rem; font-family: var(--label); }
