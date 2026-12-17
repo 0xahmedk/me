@@ -63,7 +63,22 @@
 <h2>Education</h2>
 <ul class="rows">
   <li><img class="logo" src="https://upload.wikimedia.org/wikipedia/en/e/e4/National_University_of_Computer_and_Emerging_Sciences_logo.png" alt="FAST NUCES" width="20" height="20" loading="lazy"><span><b>FAST NUCES</b>, MS Artificial Intelligence</span><span class="when">2025&ndash;27</span>
-    <span class="note">Research: detecting and mitigating cache side-channel attacks (Flush+Reload, Prime+Probe) with temporal graph networks and reinforcement learning. The coursework goes under the hood: the linear algebra, probability and optimization that models are built on, classic machine learning, how deep networks learn, attention and Transformers for language, models that see, and agents that plan and use tools. Seeing the maths took the magic out of AI, and learning to do research properly has changed how I engineer. CGPA 3.52.</span></li>
+    <span class="note">Research: detecting and mitigating cache side-channel attacks (Flush+Reload, Prime+Probe) with temporal graph networks and reinforcement learning. CGPA 3.52.</span>
+    <details class="more">
+      <summary>Courses and course research</summary>
+      <p>The coursework goes under the hood: the linear algebra, probability and optimization that models are built on, classic machine learning, how deep networks learn, attention and Transformers for language, models that see, and agents that plan and use tools. Seeing the maths took the magic out of AI, and learning to do research properly has changed how I engineer.</p>
+      <p class="courses">Mathematical Foundations of AI &middot; Advanced AI &middot; Research Methodology &middot; Deep Learning &middot; Classic Machine Learning &middot; Natural Language Processing &middot; Agentic AI &middot; Applied Computer Vision</p>
+      <ul>
+        <li><a target="_blank" rel="noopener" href="https://0xahmedk.github.io/cot/">Causal sufficiency and necessity in chain-of-thought</a>
+          <p>Making LLM chain-of-thought reasoning better by checking which steps actually cause the answer.</p></li>
+        <li><a target="_blank" rel="noopener" href="https://0xahmedk.github.io/transnext-explainer/">Vision Transformers with foveal attention</a>
+          <p>How TransNeXt borrows from the way the eye sees, sharp at the centre and coarse at the edges, to improve Vision Transformers.</p></li>
+        <li><b>Label-efficient segmentation of aerial imagery</b> <span class="tag">paper</span>
+          <p>Segmenting land cover in aerial images when only a fraction of them are labeled. On LandCover.ai with DeepLabV3+, better losses, boundary supervision and CutMix lifted mIoU from 79.47% to 81.79% with 10% of the labels, at no extra inference cost. With 30% of the labels the model beat the fully supervised baseline (83.86% vs 83.42%). We also compared ensemble self-training with UniMatch on the unlabeled images.</p></li>
+        <li><b>Does splitting planning, coding and testing help an AI coding agent?</b>
+          <p>With a fixed budget of 24,000 tokens per task, 100 LiveCodeBench problems and Qwen3-14B, we compared one agent that writes and runs its own tests against teams that split the work. An escalation setup solved 77, a planner/coder/tester team 76, the single agent 72, and a team sharing one context 70.</p></li>
+      </ul>
+    </details></li>
   <li><img class="logo" src="https://upload.wikimedia.org/wikipedia/en/1/1e/International_Islamic_University%2C_Islamabad_%28crest%29.png" alt="International Islamic University Islamabad" width="20" height="20" loading="lazy"><span><b>International Islamic University</b>, BS Computer Science</span><span class="when">2018&ndash;22</span>
     <span class="note">The foundations: automata and the theory of computation, how compilers turn source into running code, how networks move data between machines, object-oriented design, AI and software engineering. CGPA 3.54.</span></li>
 </ul>

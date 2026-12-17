@@ -114,6 +114,20 @@ ul.rows > li:first-child { border-top: 0; }
 .logo { width: 1.15rem; height: 1.15rem; object-fit: contain; border-radius: 3px; margin-top: 0.22em; }
 svg.logo { fill: currentColor; }
 .blank { display: block; width: 1.15rem; }
+/* Collapsible extra detail under a row */
+details.more { grid-column: 2 / -1; margin: 0.35rem 0 0; font-size: 0.9rem; line-height: 1.55; }
+details.more > summary { cursor: pointer; list-style: none; color: var(--accent); font-size: 0.85rem; width: fit-content; }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary::before { content: "+ "; font-family: var(--display); }
+details.more[open] > summary::before { content: "\2212  "; }
+details.more p { margin: 0.5rem 0 0; color: var(--muted); }
+details.more .courses { color: var(--fg); }
+details.more ul { list-style: none; margin: 0.75rem 0 0; padding: 0 0 0 0.9rem; border-left: 2px solid var(--rule); }
+details.more li { margin: 0 0 0.8rem; }
+details.more li p { margin-top: 0.15rem; }
+.tag { font-size: 0.72rem; color: var(--muted); border: 1px solid var(--rule); border-radius: 999px; padding: 0 0.45rem; margin-left: 0.2rem; }
+@media print { details.more > summary { display: none; } }
+
 /* Fallback icon for an entry with no logo: its initial in a small rounded square */
 .mono { display: grid; place-items: center; width: 1.15rem; height: 1.15rem; margin-top: 0.22em; border-radius: 3px; background: var(--card); border: 1px solid var(--rule); color: var(--accent); font-family: var(--display); font-size: 0.7rem; font-weight: 600; line-height: 1; }
 .more { margin: 0.5rem 0 0 2rem; font-size: 0.9rem; }
