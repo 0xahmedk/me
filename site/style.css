@@ -113,6 +113,11 @@ ul.rows > li:first-child { border-top: 0; }
 .note { grid-column: 2 / -1; color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin-top: 0.1rem; }
 .logo { width: 1.15rem; height: 1.15rem; object-fit: contain; border-radius: 3px; margin-top: 0.22em; }
 svg.logo { fill: currentColor; }
+/* Work and Education: the organisation reads as a subheading */
+ul.org > li > span:nth-of-type(1) { font-size: 1.02rem; }
+ul.org > li > span:nth-of-type(1) b { font-family: var(--display); font-size: 1.2rem; font-weight: 600; letter-spacing: -0.005em; }
+ul.org > li > .logo { width: 1.35rem; height: 1.35rem; margin-top: 0.3em; }
+ul.rows.org > li { grid-template-columns: 1.35rem 1fr auto; }
 .blank { display: block; width: 1.15rem; }
 /* MS thesis: the highlight of the education entry */
 .thesis { grid-column: 2 / -1; margin: 0.6rem 0 0.2rem; padding: 0.7rem 0.9rem 0.8rem; border-left: 3px solid var(--accent); background: var(--card); border-radius: 0 6px 6px 0; }
@@ -156,6 +161,7 @@ footer { margin-top: 4rem; color: var(--muted); font-size: 0.8rem; font-family: 
   main { padding-top: 2.75rem; }
   .badges ul { grid-template-columns: repeat(3, 1fr); row-gap: 1.1rem; }
   ul.rows > li { grid-template-columns: 1.25rem 1fr; }
+  ul.rows.org > li { grid-template-columns: 1.35rem 1fr; }
   ul.rows > li > .when { grid-column: 2; grid-row: 2; padding-top: 0; }
   ul.rows > li > .note { grid-row: 3; }
   ul.rows > li > .note.gpa { grid-row: auto; }
