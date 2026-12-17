@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://0xahmedk.github.io/me/">
 <link rel="icon" href="favicon.png">
 <link rel="preload" href="fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=08d8b817">
 <meta property="og:title" content="Ahmed Khan">
 <meta property="og:description" content="Software engineer in Islamabad: backend, cloud infrastructure and production AI systems.">
 <meta property="og:url" content="https://0xahmedk.github.io/me/">
@@ -77,12 +77,17 @@
 <h2>Education</h2>
 <ul class="rows">
   <li><img class="logo" src="https://upload.wikimedia.org/wikipedia/en/e/e4/National_University_of_Computer_and_Emerging_Sciences_logo.png" alt="FAST NUCES" width="20" height="20" loading="lazy"><span><b>FAST NUCES</b>, MS Artificial Intelligence</span><span class="when">2025&ndash;27</span>
-    <span class="note">Research: detecting and mitigating cache side-channel attacks (Flush+Reload, Prime+Probe) with temporal graph networks and reinforcement learning. CGPA 3.52.</span>
+    <div class="thesis">
+      <span class="label">Thesis research</span>
+      <p class="thesis-title">Catching cache side-channel attacks as they happen</p>
+      <p>Attacks like Flush+Reload and Prime+Probe steal secrets by watching how a program uses the CPU cache. My research detects them with temporal graph networks and uses reinforcement learning to mitigate them. <a target="_blank" rel="noopener" href="https://0xahmedk.github.io/csca-explainer/">Read the explainer&nbsp;&rarr;</a></p>
+    </div>
+    <span class="note gpa">CGPA 3.52</span>
     <details class="more">
-      <summary>Courses and course research</summary>
+      <summary><span><b>8</b> courses</span><span><b>4</b> research projects</span><span class="chev" aria-hidden="true"></span></summary>
       <p>The coursework goes under the hood: the linear algebra, probability and optimization that models are built on, classic machine learning, how deep networks learn, attention and Transformers for language, models that see, and agents that plan and use tools. Seeing the maths took the magic out of AI, and learning to do research properly has changed how I engineer.</p>
-      <p class="courses">Mathematical Foundations of AI &middot; Advanced AI &middot; Research Methodology &middot; Deep Learning &middot; Classic Machine Learning &middot; Natural Language Processing &middot; Agentic AI &middot; Applied Computer Vision</p>
-      <ul>
+      <ul class="courses"><li>Mathematical Foundations of AI</li><li>Advanced AI</li><li>Research Methodology</li><li>Deep Learning</li><li>Classic Machine Learning</li><li>Natural Language Processing</li><li>Agentic AI</li><li>Applied Computer Vision</li></ul>
+      <ul class="research">
         <li><a target="_blank" rel="noopener" href="https://0xahmedk.github.io/cot/">Causal sufficiency and necessity in chain-of-thought</a>
           <p>Making LLM chain-of-thought reasoning better by checking which steps actually cause the answer.</p></li>
         <li><a target="_blank" rel="noopener" href="https://0xahmedk.github.io/transnext-explainer/">Vision Transformers with foveal attention</a>

@@ -114,19 +114,30 @@ ul.rows > li:first-child { border-top: 0; }
 .logo { width: 1.15rem; height: 1.15rem; object-fit: contain; border-radius: 3px; margin-top: 0.22em; }
 svg.logo { fill: currentColor; }
 .blank { display: block; width: 1.15rem; }
-/* Collapsible extra detail under a row */
-details.more { grid-column: 2 / -1; margin: 0.35rem 0 0; font-size: 0.9rem; line-height: 1.55; }
-details.more > summary { cursor: pointer; list-style: none; color: var(--accent); font-size: 0.85rem; width: fit-content; }
+/* MS thesis: the highlight of the education entry */
+.thesis { grid-column: 2 / -1; margin: 0.6rem 0 0.2rem; padding: 0.7rem 0.9rem 0.8rem; border-left: 3px solid var(--accent); background: var(--card); border-radius: 0 6px 6px 0; }
+.thesis .label { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.thesis p { margin: 0.25rem 0 0; font-size: 0.95rem; line-height: 1.6; color: var(--fg); }
+.thesis .thesis-title { font-family: var(--display); font-size: 1.1rem; font-weight: 600; margin-top: 0.1rem; }
+
+/* Expandable: a quiet pill that says what's inside */
+details.more { grid-column: 2 / -1; margin: 0.6rem 0 0.2rem; font-size: 0.95rem; line-height: 1.6; }
+details.more > summary { display: inline-flex; align-items: center; gap: 0.9rem; cursor: pointer; list-style: none; padding: 0.3rem 0.85rem; border: 1px solid var(--rule); border-radius: 999px; font-size: 0.85rem; color: var(--fg); transition: border-color 0.15s; }
 details.more > summary::-webkit-details-marker { display: none; }
-details.more > summary::before { content: "+ "; font-family: var(--display); }
-details.more[open] > summary::before { content: "\2212  "; }
-details.more p { margin: 0.5rem 0 0; color: var(--muted); }
-details.more .courses { color: var(--fg); }
-details.more ul { list-style: none; margin: 0.75rem 0 0; padding: 0 0 0 0.9rem; border-left: 2px solid var(--rule); }
-details.more li { margin: 0 0 0.8rem; }
-details.more li p { margin-top: 0.15rem; }
+details.more > summary:hover, details.more[open] > summary { border-color: var(--accent); }
+details.more > summary b { color: var(--accent); font-family: var(--display); font-size: 1rem; }
+details.more .chev { width: 0.45rem; height: 0.45rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform 0.2s; }
+details.more[open] .chev { transform: translateY(2px) rotate(-135deg); }
+details.more p { margin: 0.8rem 0 0; color: var(--fg); }
+details.more .courses { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.8rem 0 0; padding: 0; }
+details.more .courses li { font-size: 0.8rem; padding: 0.1rem 0.6rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--card); }
+details.more .research { list-style: none; margin: 1rem 0 0; padding: 0; }
+details.more .research li { margin: 0 0 1rem; }
+details.more .research li > a, details.more .research li > b { font-weight: 600; }
+details.more .research li p { margin-top: 0.2rem; }
 .tag { font-size: 0.72rem; color: var(--muted); border: 1px solid var(--rule); border-radius: 999px; padding: 0 0.45rem; margin-left: 0.2rem; }
 @media print { details.more > summary { display: none; } }
+@media (prefers-reduced-motion: reduce) { details.more .chev, details.more > summary { transition: none; } }
 
 /* Fallback icon for an entry with no logo: its initial in a small rounded square */
 .mono { display: grid; place-items: center; width: 1.15rem; height: 1.15rem; margin-top: 0.22em; border-radius: 3px; background: var(--card); border: 1px solid var(--rule); color: var(--accent); font-family: var(--display); font-size: 0.7rem; font-weight: 600; line-height: 1; }
@@ -141,6 +152,7 @@ footer { margin-top: 4rem; color: var(--muted); font-size: 0.8rem; font-family: 
   ul.rows > li { grid-template-columns: 1.25rem 1fr; }
   ul.rows > li > .when { grid-column: 2; grid-row: 2; padding-top: 0; }
   ul.rows > li > .note { grid-row: 3; }
+  ul.rows > li > .note.gpa { grid-row: auto; }
 }
 
 @media print {
