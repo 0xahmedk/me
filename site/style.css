@@ -95,7 +95,7 @@ h2 {
 /* Projects: one structured entry each, not CV bullets */
 .project { margin: 0 0 2rem; }
 .project h3 { display: flex; align-items: baseline; gap: 0.55rem; flex-wrap: wrap; margin: 0; font-family: var(--display); font-size: 1.2rem; font-weight: 600; }
-.project h3 .logo { align-self: center; margin-top: 0; }
+.project h3 .logo, .project h3 .mono { align-self: center; margin-top: 0; }
 .project .kind { font-family: var(--body); font-size: 0.8rem; font-weight: 400; color: var(--muted); }
 .project p { margin: 0.5rem 0 0; }
 .project .stack { color: var(--muted); font-size: 0.85rem; }
