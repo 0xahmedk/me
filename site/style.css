@@ -28,6 +28,8 @@
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+/* Selected text: a light tint of the accent; text keeps its own color */
+::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); }
 #explainers { scroll-margin-top: 1.5rem; }
 body {
   margin: 0;
