@@ -18,7 +18,7 @@
   d.classList.toggle("dark", dark);
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=c145ab0d">
+<link rel="stylesheet" href="style.css?v=2622128e">
 <meta property="og:title" content="Ahmed Khan">
 <meta property="og:description" content="Software engineer in Islamabad: backend, cloud infrastructure and production AI systems.">
 <meta property="og:url" content="https://0xahmedk.github.io/me/">
@@ -49,14 +49,17 @@
 </p>
 
 <section class="badges" aria-label="Certifications">
-  <ul>
-    <li><a target="_blank" rel="noopener" href="https://www.credly.com/badges/67241c91-4179-4e63-9ef9-bf8297f19d0a/public_url"><img src="badges/aws-genai-pro.png" alt="AWS Certified Generative AI Developer, Professional" height="72"><span class="cap"><b>Generative AI Developer</b>AWS &middot; Professional</span></a></li>
-    <li><a target="_blank" rel="noopener" href="https://www.credly.com/badges/8e7f1170-d631-4f3a-9014-e07cfbe4dee0/public_url"><img src="badges/aws-developer.png" alt="Developer AWS &middot; Associate" height="72"><span class="cap"><b>Developer</b>AWS &middot; Associate</span></a></li>
-    <li><a target="_blank" rel="noopener" href="https://www.credly.com/badges/02a2dac9-0556-437e-90a7-cfd7c79ae4fc/public_url"><img src="badges/aws-cloud-practitioner.png" alt="Cloud Practitioner AWS &middot; Foundational" height="72"><span class="cap"><b>Cloud Practitioner</b>AWS &middot; Foundational</span></a></li>
-    <li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/api/credentials/share/en-us/0xahmed/2D40B219038C0B81?sharingId=69DFB5E94A643564"><img src="badges/azure-fundamentals.svg" alt="Azure Fundamentals Microsoft &middot; AZ-900" height="72"><span class="cap"><b>Azure Fundamentals</b>Microsoft &middot; AZ-900</span></a></li>
-    <li><a target="_blank" rel="noopener" href="https://builder.aws.com/community/@0xahmedk"><img src="badges/aws-community-builder.png" alt="AWS Community Builder, Security" height="72"><span class="cap"><b>Community Builder</b>AWS &middot; Security, 2026</span></a></li>
+  <ul id="certs">
+    <li><a target="_blank" rel="noopener" href="https://www.credly.com/badges/67241c91-4179-4e63-9ef9-bf8297f19d0a/public_url"><img src="badges/aws-genai-pro.png" alt="AWS Certified Generative AI Developer, Professional" height="72"><span class="cap"><b>Generative AI Developer</b>AWS &middot; Professional</span></a><p class="desc">Building production applications on foundation models: retrieval-augmented generation, vector stores, prompts and agents, plus the security, governance, monitoring and cost control that keep them running.</p></li>
+    <li><a target="_blank" rel="noopener" href="https://www.credly.com/badges/8e7f1170-d631-4f3a-9014-e07cfbe4dee0/public_url"><img src="badges/aws-developer.png" alt="Developer AWS &middot; Associate" height="72"><span class="cap"><b>Developer</b>AWS &middot; Associate</span></a><p class="desc">Writing, deploying and debugging applications on AWS, with security built in and performance tuned.</p></li>
+    <li><a target="_blank" rel="noopener" href="https://www.credly.com/badges/02a2dac9-0556-437e-90a7-cfd7c79ae4fc/public_url"><img src="badges/aws-cloud-practitioner.png" alt="Cloud Practitioner AWS &middot; Foundational" height="72"><span class="cap"><b>Cloud Practitioner</b>AWS &middot; Foundational</span></a><p class="desc">The groundwork: cloud concepts, the core AWS services, shared responsibility for security, and how pricing works.</p></li>
+    <li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/api/credentials/share/en-us/0xahmed/2D40B219038C0B81?sharingId=69DFB5E94A643564"><img src="badges/azure-fundamentals.svg" alt="Azure Fundamentals Microsoft &middot; AZ-900" height="72"><span class="cap"><b>Azure Fundamentals</b>Microsoft &middot; AZ-900</span></a><p class="desc">Cloud concepts, Azure&rsquo;s architecture and core services, and how to manage and govern them.</p></li>
+    <li><a target="_blank" rel="noopener" href="https://builder.aws.com/community/@0xahmedk"><img src="badges/aws-community-builder.png" alt="AWS Community Builder, Security" height="72"><span class="cap"><b>Community Builder</b>AWS &middot; Security</span></a><p class="desc">Not an exam but a program: AWS picks people who share what they learn with other builders. I joined the Security cohort in March 2026.</p></li>
+    <li class="extra"><span class="mono" aria-hidden="true">P</span><span class="cap"><b>Power Platform Fundamentals</b>Microsoft &middot; PL-900</span><p class="desc">What Microsoft&rsquo;s low-code tools can do, from building apps to automating workflows.</p></li>
+    <li class="extra"><span class="mono" aria-hidden="true">O</span><span class="cap"><b>Critical Infrastructure Protection</b>OPSWAT &middot; Introductory</span><p class="desc">An introduction to defending the systems that essential services depend on.</p></li>
   </ul>
   <p class="also">Also: Microsoft Power Platform Fundamentals (PL-900) &middot; OPSWAT Critical Infrastructure Protection</p>
+  <button class="toggle" type="button" aria-expanded="false" aria-controls="certs" hidden><span class="plus" aria-hidden="true"></span><span class="shut">Show all <b>7</b> with details</span><span class="opened">Back to badges</span></button>
 </section>
 
 <h2>Where I spend my days</h2>
@@ -190,6 +193,17 @@
   mq.addEventListener("change", function (e) {
     if (d.dataset.theme) return;
     d.classList.toggle("dark", e.matches); sync();
+  });
+})();
+
+// Certifications: badges by default, a described list on request
+(function () {
+  var s = document.querySelector(".badges"), b = s.querySelector(".toggle");
+  b.hidden = false;
+  b.addEventListener("click", function () {
+    var open = s.classList.toggle("list");
+    b.setAttribute("aria-expanded", String(open));
+    if (!open) s.scrollIntoView({ block: "nearest" });
   });
 })();
 </script>
