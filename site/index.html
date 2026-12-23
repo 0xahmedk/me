@@ -196,14 +196,47 @@
   });
 })();
 
-// Certifications: badges by default, a described list on request
+// Certifications: badges by default, a described list on request.
+// Badges glide between the two layouts, the card resizes with them, text fades in.
 (function () {
-  var s = document.querySelector(".badges"), b = s.querySelector(".toggle");
-  b.hidden = false;
-  b.addEventListener("click", function () {
+  var s = document.querySelector(".badges"), b = s.querySelector(".toggle"), root = document.documentElement;
+  var calm = matchMedia("(prefers-reduced-motion: reduce)");
+  var glide = [].slice.call(s.querySelectorAll("li > a > img")).concat(b);
+  var running = [];
+  function boxes() {
+    var o = s.getBoundingClientRect();
+    return glide.map(function (el) {
+      var r = el.getBoundingClientRect();
+      return { x: r.left - o.left, y: r.top - o.top, h: r.height };
+    });
+  }
+  function flip() {
     var open = s.classList.toggle("list");
     b.setAttribute("aria-expanded", String(open));
-    if (!open) s.scrollIntoView({ block: "nearest" });
+    return open;
+  }
+  function settle() { running = []; s.style.overflow = root.style.overflowAnchor = ""; }
+  b.hidden = false;
+  b.addEventListener("click", function () {
+    var from = boxes(), h0 = s.offsetHeight;   // measured mid-motion too, so a quick second click just turns around
+    running.forEach(function (r) { r.cancel(); });
+    settle();
+    var open = flip(), top = s.getBoundingClientRect().top;
+    if (calm.matches || !s.animate) { if (!open && top < 0) s.scrollIntoView(); return; }
+    var to = boxes(), h1 = s.offsetHeight, move = { duration: 450, easing: "cubic-bezier(.3, 0, .1, 1)" };
+    s.style.overflow = "hidden";
+    root.style.overflowAnchor = "none";
+    var card = s.animate({ height: [h0 + "px", h1 + "px"] }, move);
+    running.push(card);
+    glide.forEach(function (el, i) {
+      var f = from[i], t = to[i], k = el === b ? 1 : f.h / t.h;
+      running.push(el.animate({ transformOrigin: ["0 0", "0 0"], transform: ["translate(" + (f.x - t.x) + "px," + (f.y - t.y) + "px) scale(" + k + ")", "none"] }, move));
+    });
+    s.querySelectorAll(".cap, .desc, .mono, .also").forEach(function (el) {
+      if (el.offsetParent) running.push(el.animate({ opacity: [0, 1] }, { duration: 260, delay: 170, easing: "ease-out", fill: "backwards" }));
+    });
+    card.onfinish = settle;
+    if (!open && top < 0) window.scrollTo({ top: window.scrollY + top - 16, behavior: "smooth" });
   });
 })();
 </script>
