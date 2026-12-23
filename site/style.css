@@ -14,13 +14,14 @@
   --accent: #1f6f50;
   --bg: #fbfaf6;
   --card: #f3f1ea;
+  --mark: #181717;  /* GitHub and Medium marks: official black, white on dark */
   color-scheme: light dark;
 }
 /* Dark palette: follows the system unless the visitor picked a theme (html[data-theme]) */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --fg: #e9e7df; --muted: #a3a79f; --rule: #2d302b; --accent: #6fcf9f; --bg: #151714; --card: #1d201c; }
+  :root:not([data-theme="light"]) { --fg: #e9e7df; --muted: #a3a79f; --rule: #2d302b; --accent: #6fcf9f; --bg: #151714; --card: #1d201c; --mark: #ffffff; }
 }
-:root[data-theme="dark"] { --fg: #e9e7df; --muted: #a3a79f; --rule: #2d302b; --accent: #6fcf9f; --bg: #151714; --card: #1d201c; color-scheme: dark; }
+:root[data-theme="dark"] { --fg: #e9e7df; --muted: #a3a79f; --rule: #2d302b; --accent: #6fcf9f; --bg: #151714; --card: #1d201c; --mark: #ffffff; color-scheme: dark; }
 :root[data-theme="light"] { color-scheme: light; }
 
 /* ---------- shared ---------- */
@@ -81,7 +82,8 @@ h1 {
 .contact { margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; font-size: 0.95rem; }
 .contact a { display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none; color: var(--muted); }
 .contact a:hover { color: var(--accent); }
-.contact svg { width: 1rem; height: 1rem; fill: currentColor; }
+.contact svg { width: 1rem; height: 1rem; fill: var(--mark); }
+.contact svg.linkedin { fill: #0a66c2; }
 
 /* badges */
 .badges {
