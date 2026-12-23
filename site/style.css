@@ -112,9 +112,9 @@ h1 {
 .badges.list ul { display: block; }
 .badges.list li { display: block; position: relative; min-height: 4.5rem; padding: 0.9rem 0 0.9rem 5.25rem; text-align: left; border-top: 1px solid var(--rule); }
 .badges.list li:first-child { border-top: 0; padding-top: 0; }
-.badges.list li > a > img, .badges.list li > img, .badges.list li > .mono { position: absolute; left: 0; top: 0.9rem; width: 4rem; height: 4rem; margin: 0; object-fit: contain; }
+.badges.list li > a > img, .badges.list li > img, .badges.list li .mono { position: absolute; left: 0; top: 0.9rem; width: 4rem; height: 4rem; margin: 0; object-fit: contain; }
 .badges.list li:first-child > a > img { top: 0; }
-.badges.list li > .mono { font-size: 1.6rem; border-radius: 10px; background: var(--bg); }
+.badges.list li .mono { font-size: 1.6rem; border-radius: 10px; background: var(--bg); }
 .badges.list .cap { font-size: 0.85rem; }
 .badges.list .cap b { font-family: var(--display); font-size: 1.05rem; }
 .badges.list a .cap b { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
